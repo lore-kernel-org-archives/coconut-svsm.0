@@ -1,97 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795882955;
-	b=Qj4ncO5MQaOIkD/G0ibs+KBxyn1C3kKZH4PpRs3bmvfYy5AxffqK7kVg24cOz3uTonUK
-	 K9l7s/aKgxnE4G3ICVzukFOXxgVW4mRFq8wh/tBFcr2QHwK4Z1OE8Fx5ROlCW2FYaEC4S
-	 1O80F+J3h2CdTbrOXIqe8jNQOxE091+dHoTKDtl0xcjFsxBwX3LkfGo09pgPl1aif+aUK
-	 Awp9/dehrheMrsympOX+XNabnSR+crFK4ScrnY2op13lkJ0Pe4fiXgTl2zmt/puwfhsgn
-	 wu773N51J+0ROdK6x1O3oQrlrqbTBHlCUhoAKvUrQvt+WetxjDODWVUVwf1cssfJt/g==
+	t=1795970409;
+	b=vgtoKsrCH0ljwVbIb5Vmgft1eVXyA+dOD6fSQRdPoxV/h+P3nO6HZlOtZDXAObBdypdA
+	 OKY9o2d4M+D+uNQubj5n2fbHg4n6cticeoDJnqx1CGtOVBVJEQrml7o0ppoAHuM+mSU9G
+	 aCNRuYNp9qyxqvlgDltTa+17LhcB0xvpH7E7FmtcUROo0H3thchwah3FCu6QUUvWawuHN
+	 FR3Z0FtUgIJr0Fu1hJmT4J3DaZG4SzTzaoKRxwzeKcg4Dfr9UQOdHFYTAoAi8Lao4Mtny
+	 UpkWOG7lxyWCR8+LEAijvNcncAgsyNRFEbNF6cXqqkwHArU89VWvYvvTBUZKreVci3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795882955;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=fevVcnOI5t23TDnL9d7fzXXzjY3e1M3T0X0NL6idBZ0=;
-	b=N+yViHA/wT2YjL9jXQCFTaoEkCEDGjPDCpn4iOYENwrhd+TDBUvJFwrzwqWieRAuFkcU
-	 qH+8DNwn/1TZa+GYBTAVkEh5EFFkevpcwePzTm+U5LG12SvFeXJ7ztocTo0aCJuwx9gx5
-	 fpj0ldskapSKpuhW7TAyiHp61dc90Q/JjMrXmL5E6pIrSi5Lp1gI/mJWwSJg9j9Wl9yh4
-	 /AgmJyA8ZFAUCpWpPtaMJETKG3fbyGxL6QpFUHlOa0av28vPRJOrgLp9pEAQhYAU7/Ijl
-	 kn3c/bq6ZXjFj6leBJhqG69uturMLX48TrNBvgz8V1Vn+966I72G4aKyL8S2ZMEREQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970409;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
+	b=bN533ZsvBfCLmN5EzK79De54rDX2CRg3MPbvbmUM0mp46EHHc1ruWZ6RFahXcbmir9Cv
+	 S2UThWqoOLwsHP/sB1mfdlKGwaCajX+7a8Gd4QDfuxowugkGHLoXCNY2JFYMMG1psRc5M
+	 1GnTr9j4/6Tb4pEwKhOMdU3P6Rhum6TaaEsevqnoXwxeQSuvkmb3DXUqxu4nqyjxEiqzj
+	 lV3pgNq0hdFH1Ckn62842BUc7jOec09XLeW6kd/jLoUd1pew7Pz+N6wfCyJi7jA9jY/T5
+	 HvXP7pOkZlSJEb3pMZ397oR65/FgtNJ04pAzAfUeTM5kC87Yw29q4f+HnIOP7Hiy1Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=Ocz+IQ68;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFJk1zDD;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92DE7606A321;
-	Sat, 28 Nov 2026 16:22:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92DE7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BF2606A32A
+	for <coconut-svsm@lists.linux.dev>; Sun, 29 Nov 2026 16:40:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95BF2606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=Ocz+IQ68
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1795882953;
-	bh=9kh3+vW/W8KvRJl/PRNuPRmbYX8wSyEMbNGH+lnOxW0=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=Ocz+IQ68Y4QxYHWRfYn4mzkW5VSxMcpdOr31/wUxc2c8TXffv+YKe9Yzq5TnrAWZU
-	 TMfVY/McBGOOumX8R+FAk3WqFDIPMcnzcv1xLLH0dH4jJGY57jcRpcQ5YPI6esdobQ
-	 PAlfN/3iRGqrmzR6MJ/5h2W8NHXYvr+c6RJzagiM=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 27A2B1C0345;
-	Sat, 28 Nov 2026 11:22:33 -0500 (EST)
-Message-ID: <48b525faef9940b75f4c49e80491417d6d40e8fb.camel@HansenPartnership.com>
-Subject: Re: Discussion on policies around minimum rust version for
- coconut-svsm
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Gerd Hoffmann <kraxel@redhat.com>
-Cc: =?ISO-8859-1?Q?J=F6rg_R=F6del?= <joro@8bytes.org>, Mahmoud Nagy Adam
-	 <madam@amd.com>, coconut-svsm@lists.linux.dev, linux-coco@lists.linux.dev
-Date: Sat, 28 Nov 2026 11:22:32 -0500
-In-Reply-To: <awmeo3YNfKSxVkSO@nucbdw.ghoffman.csb.home.kraxel.org>
-References: 
-	<d79ddac2ab65877504ace5a1fa2eab9cab3d5db3.camel@HansenPartnership.com>
-	 <65vkyfqwo92zb.fsf@amd.com> <awglpsRXwJRS7aa5@8bytes.org>
-	 <ef51cb7df408839ce80921d9133020c46da3c27a.camel@HansenPartnership.com>
-	 <awkz05_7U4lmN17K@nucbdw.ghoffman.csb.home.kraxel.org>
-	 <c84cba39a4bc68a20efca97b617cddf107761838.camel@HansenPartnership.com>
-	 <awmeo3YNfKSxVkSO@nucbdw.ghoffman.csb.home.kraxel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFJk1zDD
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38699cf08dfso12831445eec.1
+        for <coconut-svsm@lists.linux.dev>; Sun, 29 Nov 2026 08:40:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795970409; x=1796575209; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
+        b=vFJk1zDDrBAUkJSSxJPTxucIq0YLiqSV/lXsr6JfQZ54tC4FTO1PcHFB0uTB6PrEXO
+         8pnvM/RjNpV9V1yDY/GgUBYQa4Voo7dGN+2t/548DaIQKOLIfHcF0YONnYyEiMcCtHab
+         qPyhUt4d7zr2RO1CujiDnPHjrgWbsHuNL2k6RMoB8iQ6rQFjKpUQx34xL8HVStP7lcBW
+         OW4AF5Ms+VBpHLGkK1EBUEzn80rZEdQvUZgDUu+GNTOnq+3dDFpfJxFavgCKgUagV08R
+         G7+yamXYdxgjvR+1onmyNr/8vcJBr7ge2s2O1guz7hdz6NmfQi7nJw5CFWC6U34lsiH9
+         +BFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795970409; x=1796575209;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
+        b=aqPpJSxtv30BFX9HC9GBgMZd62Gc9rBa6PA1NM67ptp4FALQXrmzFbmmTig1UIbcPl
+         SO19YMNTXfSUBj6AE/23v4SCeP7yzLUvie7iWUeI0HOXcdW8bN2f3L7CUGTOUq/1Xakv
+         G43thbzveVIzytWyeyMf7oxUbqZStX3rgpqREiHj8hktJBBlywUkjQFxyq/HOTVnMrUt
+         t3wT6SfKlnE7+JyAdk7Um+2jVBRBGxk56K7kTaN4MdEuQWTsUVmSzzZHnZ/oiaXjvLZ9
+         qNMIAXRbzcMxzL8wTt/YeRTAj0+jjXdFgxnCEPo7YyBiwrxF3S8hCozmAvG89o4zPxiJ
+         TKmw==
+X-Forwarded-Encrypted: i=1; AL+hErHuD9X+SLzFpD3GzmNoGoAXTN87KAj19pTT8BdsXOQc3VdpN/89qjgTFoIcfFc91txOsrUJpgHwNGnO4vs=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+ABcxaH5z07/4K7PvGTlZSzhYq/mXzYvN8vJpfJCTs+Q/86ZMf
+	1HmzX65q4X4A1UWaUjy72zaGvyZG+cfw1CLHtTSayGaUhjhZ2olHVf7C
+X-Gm-Gg: AZFdTZfKa3lAhzbDxCuLs/eaTt2Yokx3L8nrUAVC8mf2MX+VZFaelWdlOZhf5IUzUNK
+	ZgxEnE62udjiihPhrK3gUeg3bCWPbTMR1NzQlIVeZ7MrdfseD4UWawkcmZye06weFrPOfuRLfb+
+	3nbbCScE/UL541nLhenQGfoTkOu0roCqitkQW7rZbz+mqUhYvooX/R0I4ZXLwD/Fum/PNJcA0th
+	Y8Qx6JiAqiJ9c1UgoGVJVwOQYpkt2KGs61LECyQ6S/IbuMfqrqUZukDeEoM0G6ZINNCd5rVU35y
+	AkVH0Qjy7xjAcCqSw94cJQOK3Oo46XgMahYlb5M8jsuyowdj1HmjnNoSqZ3VdlYAj8JpDTAUVKR
+	T1KBQT4JxHMsGqo5/PrlbEz00MydigSy7hzI07kei/VjQviI+wrTf9VLpnmKLjPs2cGKt5cC7J0
+	f22IkjiP5KbydspllMeeEpkNtaOt3GTdSQnDVV4qwSGiwgz8+ZjTU6tx13cLGJPUTbwesk7yCBX
+	M2oWzjJpVVpSWPmf7JwKTdmzC/KmzVpKaRzXAzMhpE0/FD80UpDmc5sChISPiNoVXIp3GLRbwz/
+	0mC5KLjFd5iasdAANYOzkfIvR5ibjKZDc+6XxldQY/hVL7G6kwY7iTnSmWt24W8h/utO57yqblG
+	MMP3riEsR7G2B6xQo
+X-Received: by 2002:a05:7300:1909:b0:383:f646:9feb with SMTP id 5a478bee46e88-3856c4b8304mr45182748eec.2.1795970408517;
+        Sun, 29 Nov 2026 08:40:08 -0800 (PST)
+Received: from dev ([223.181.113.251])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm51901718eec.17.2026.11.29.08.39.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 08:40:07 -0800 (PST)
+From: Tanish Desai <tanishdesai37@gmail.com>
+To: dwmw2@infradead.org
+Cc: joro@8bytes.org,
+	pbonzini@redhat.com,
+	seanjc@google.com,
+	thomas.lendacky@amd.com,
+	ashish.kalra@amd.com,
+	michael.roth@amd.com,
+	nsaenz@amazon.com,
+	anelkz@amazon.de,
+	James.Bottomley@HansenPartnership.com,
+	huibo.wang@amd.com,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	loongarch@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm-riscv@lists.infradead.org,
+	x86@kernel.org,
+	coconut-svsm@lists.linux.dev,
+	joerg.roedel@amd.com,
+	hmushi@amazon.co.uk,
+	snambakam@linux.microsoft.com,
+	dwmw@amazon.co.uk
+Subject: Re: [PATCH 17/16] Documentation: kvm: Renumber KVM_CREATE_PLANE and restore the kvm_run label
+Date: Sun, 29 Nov 2026 22:09:55 +0530
+Message-ID: <20261129163955.17613-1-tanishdesai37@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261113002948.53522-1-dwmw2@infradead.org>
+References: <20261113002948.53522-1-dwmw2@infradead.org>
 X-Mailing-List: coconut-svsm@lists.linux.dev
 List-Id: <coconut-svsm.lists.linux.dev>
 List-Post: <mailto:coconut-svsm@lists.linux.dev>
@@ -101,46 +119,27 @@ List-Unsubscribe: <mailto:coconut-svsm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:coconut-svsm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 2026-11-27 at 16:37 +0100, Gerd Hoffmann wrote:
-> =C2=A0 Hi,
->=20
-> > Would I be right in guessing it's just Cstr16 and the variable
-> > interface you get from them?
->=20
-> Yes, for the most part it is support for those uefi strings.
-> Also Errors and Status codes.
+David Woodhouse wrote:
+> -.. _kvm_run:
+> -
+>  .. _KVM_CREATE_PLANE:
+>  
+> -4.145 KVM_CREATE_PLANE
+> +4.147 KVM_CREATE_PLANE
+>  ----------------------
+[...]
+> +.. _kvm_run:
+> +
+>  5. The kvm_run structure
+>  ========================
 
-So you can get the strings and errors from
+I hit the same kvm_run label problem while reviewing patch 08:
+with the original placement, the :ref:`kvm_run` in the
+KVM_CAP_SYNC_REGS section rendered as "4.145 KVM_CREATE_PLANE".
+Moving the label back above section 5 fixes it in an htmldocs
+build, and 4.147 is the next free number after
+4.146 KVM_SET_MEMORY_ATTRIBUTES2 in current mainline.
 
-https://crates.io/crates/r-efi
-
-And widestring has a no_std version as well for Cstr16
-
-https://crates.io/crates/widestring
-
-Both of which seem to have much more conservative rust version
-requirements than even coconut is proposing.  I think that's because
-both the above aim to be shippable by distros and uefi-rs doesn't seem
-to have any ambitions in that direction.  However, debian is trying to
-package it in testing, where the rust version is 1.97.1 and which
-should become stable some time in mid 2027; when that happens debian
-will actually be committed to uefi-rs bug fix backports even if the
-uefi-rs project goes beyond them in rust versions so we could rely on
-the debian stable branch to keep everything conservative if we can wait
-until Forky becomes stable?
-
-> The variable interface is actually internal, but it needs
-> parse uefi strings ...
-
-If the above works, I think that would solve the problem long term and
-coconut could actually stick with 1.88
-
-Of course, what this proves is that unless the direct and indirect
-dependencies are vetted for also following conservative rust version
-policies, coconut is going to get forced by them regardless of what its
-own policy is.  So what actual policy coconut follows is up to you.
-
-Regards,
-
-James
+Reviewed-by: Tanish Desai <tanishdesai37@gmail.com>
