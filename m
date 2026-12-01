@@ -1,36 +1,36 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796118344;
-	b=KJdKY0g2KhmB9RdJH771Xl6+s3e6WrMkkFMK08WtoJ/DDuShiwyQ7mJb6OkFfHRS6FFY
-	 LUFN90eUMm6k65Sx6J09TBVOF1QTIDvyaamXD5DWjMEtt4lBOnGc4AYeL0orOhvmh82rv
-	 ngvGND4tugiH+jm5yeEL50e4xDFCNXzmrNuvE7L/TtuNKi20msg1DL9Tlp8d/tljETeCR
-	 HHfjkRNOI20ecL+BeI3nJV2EgCuD6a/2QBfOqMXmjla9+M2USLVnawGUQHAXgySIDOQVK
-	 Y5zBpX3upaMk0uaWEas0blP+on2qe0Wtav2ZL0+T+R01daO/vF0dZjBPVk3zhZBn5bQ==
+	b=L8+cpoxUpl4nXgLqlqHLEnWaWf2dHnMh6TxLO9PlJ51X11PJVgN1OnPQExMm9XqrhghW
+	 hdrcQtCCoZzUA5LpKrStzNAidhKUulZLxOQQedOGRIKglUMUAA17dbrIOuVV2ZNNxNMpH
+	 WUAdJ2qAiMgDtTLsJkDeDmEbAgB56w6y/NZjWVl9d/SBims457UWQ/niSKOLuRKOEW7qw
+	 OKgQmR8lPm6pHX5ImuH29wGjG/XeDIuA+00iHwO+avQuhV2wO2GW5YbivAwaTR8jUwXw3
+	 rueNpzKRjLvLg9QqLVJyXke9EUaxgfF4GlKJMw1cy+TYkmYFWDbNfKlK+zZxXC3DbKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796118344;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wz5LtxMw56s0OlLSeHrmkHXhTkOxFjPURdDL0C4itk0=;
-	b=NtjI5gVaz0cnkNEJnjs7w7d364jHWubk+HVaYEOEoyq7esehxzlFHyzLHjHAdvxOPsTc
-	 MFd3+2GIlqiC2Tcqp1EgBHuGB4Ymw6zWj69kyu2cmKGUSkcEFtguwyQmCEqbeFNBqxVtq
-	 Z5i/E1TZYCYM7aN7eFRlaeZFtsei5kIwCbINbT9yMvEY4AKz4vjj6Qv2o7xIYT+VfvUJC
-	 Chvkjw32otzISy+DQYZsf5jwtoUi6JpWLFP+NGdVecC96CYsrMh6Q3jnRim0nvXZu4m35
-	 P0mqIbqcf47AKM6NqbZYrrLibk3m7hiQZroOJZKZg/UQA44Vjo/7i0JBMA0Sf0vndpw==
+	bh=sobnCan6FjXL7ruKrsatbmd3M6Avh3kSEVekSwFR0iI=;
+	b=Wo9RljTkENp9nik9iyKyqcQAdQL/GqvCZW2cyWBvKpkRH0BZukCTp/84ubietMOXOPr7
+	 dKQx9ENfJ6pggzwEkVD6nITzlwMOtE31DHZIDunlI+hGipRdAxyXVznripJy8iyg6rkoi
+	 3B45Psuk3Iw09OCkqK22hj72Cqd2acGd4LbcTNhJNn8Dns9mw07CxrjjPOoey9QgpJspB
+	 JkUd3ooqYXkKkztuNXx4imy4PrsIJ2c2/awbBnaUFS6/ktRoOGOJWjz5qUarI5B2jp69M
+	 98v2tPqqRKR/bALu4mfF98xYUpBjgWhu+IB/RDhNJXPiGk74z+OYqvhyM7bxA+3iXXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=8bytes.org;
 	spf=pass smtp.mailfrom=8bytes.org;
 	arc=none smtp.remote-ip=85.214.250.239
 Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B4AB606A690
-	for <coconut-svsm@lists.linux.dev>; Tue,  1 Dec 2026 09:45:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4AB606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 899B3606A684
+	for <coconut-svsm@lists.linux.dev>; Tue,  1 Dec 2026 09:45:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 899B3606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
 Received: from io.home.8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 533F4245870;
+	by mail.8bytes.org (Postfix) with ESMTPSA id 2B32224586F;
 	Tue,  1 Dec 2026 10:45:34 +0100 (CET)
 From: =?UTF-8?q?J=C3=B6rg=20R=C3=B6del?= <joro@8bytes.org>
 To: Paolo Bonzini <pbonzini@redhat.com>,
@@ -48,9 +48,9 @@ Cc: Michael Roth <michael.roth@amd.com>,
 	linux-kselftest@vger.kernel.org,
 	coconut-svsm@lists.linux.dev,
 	joro@8bytes.org
-Subject: [PATCH v4 5/7] KVM: SEV: Add SNP vCPU state get and set commands
-Date: Tue,  1 Dec 2026 10:45:23 +0100
-Message-ID: <20261201094525.1240736-6-joro@8bytes.org>
+Subject: [PATCH v4 4/7] KVM: SEV: Allow VMSA pages in SNP launch updates
+Date: Tue,  1 Dec 2026 10:45:22 +0100
+Message-ID: <20261201094525.1240736-5-joro@8bytes.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201094525.1240736-1-joro@8bytes.org>
 References: <20261201094525.1240736-1-joro@8bytes.org>
@@ -67,354 +67,84 @@ Content-Transfer-Encoding: 8bit
 
 From: Joerg Roedel <joerg.roedel@amd.com>
 
-Add KVM_SEV_SNP_GET_VCPU_STATE and KVM_SEV_SNP_SET_VCPU_STATE as
-vCPU-scoped KVM_MEMORY_ENCRYPT_OP commands and advertise
-KVM_CAP_SNP_VCPU_STATE.  The shared, extensible argument has validity
-bits for the guest-owned VMSA GPA and the registered GHCB GPA.
+Pass the firmware VMSA page type through KVM_SEV_SNP_LAUNCH_UPDATE.
+Accept exactly one 4 KiB page per request when KVM_CAP_SNP_DIRECT_VMSA is
+enabled. Keep measurement independent of association with a vCPU.
 
-Require successful KVM_SEV_SNP_LAUNCH_FINISH for both commands. SET
-also requires KVM_CAP_SNP_DIRECT_VMSA and a target vCPU with protected
-state.
-
-Setting the VMSA GPA behaves like setting it with AP_CREATE, the
-lookup can fault in a mew private page, but further checks are
-deferred to VMRUN (like a set VMSA bit in the RMP).
-
-GET reports the currently tracked VMSA GPA even while a reload is
-deferred. Pending AP updates are reflected once KVM applies them.
-GET and SET use the registered GHCB GPA. SET preserves the GHCB MSR
-for protocol messages, including the value installed at reset.
+Require VMPL 0 and match sev_features against the VM's configured
+VMSA features before submitting the page to firmware.
 
 Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 ---
- arch/x86/include/uapi/asm/kvm.h |  20 ++++
- arch/x86/kvm/svm/sev.c          | 188 +++++++++++++++++++++++++++++++-
- arch/x86/kvm/svm/svm.c          |   1 +
- arch/x86/kvm/svm/svm.h          |   1 +
- arch/x86/kvm/x86.c              |   1 +
- include/uapi/linux/kvm.h        |   1 +
- 6 files changed, 210 insertions(+), 2 deletions(-)
+ arch/x86/include/uapi/asm/kvm.h |  1 +
+ arch/x86/kvm/svm/sev.c          | 20 ++++++++++++++++++++
+ 2 files changed, 21 insertions(+)
 
 diff --git a/arch/x86/include/uapi/asm/kvm.h b/arch/x86/include/uapi/asm/kvm.h
-index f3c389d3c70e..546773e6d4de 100644
+index 00ce265391e1..f3c389d3c70e 100644
 --- a/arch/x86/include/uapi/asm/kvm.h
 +++ b/arch/x86/include/uapi/asm/kvm.h
-@@ -746,6 +746,8 @@ enum sev_cmd_id {
- 	KVM_SEV_SNP_LAUNCH_UPDATE,
- 	KVM_SEV_SNP_LAUNCH_FINISH,
- 	KVM_SEV_SNP_ENABLE_REQ_CERTS,
-+	KVM_SEV_SNP_GET_VCPU_STATE,
-+	KVM_SEV_SNP_SET_VCPU_STATE,
- 
- 	KVM_SEV_NR_MAX,
- };
-@@ -902,6 +904,24 @@ struct kvm_sev_snp_launch_update {
- 	__u64 pad2[4];
- };
- 
-+#define KVM_SEV_SNP_VCPU_STATE_VMSA_VALID	_BITULL(0)
-+#define KVM_SEV_SNP_VCPU_STATE_GHCB_VALID	_BITULL(1)
-+
-+/*
-+ * Both commands require successful KVM_SEV_SNP_LAUNCH_FINISH. SET also
-+ * requires KVM_CAP_SNP_DIRECT_VMSA and a vCPU protected by launch finish.
-+ *
-+ * GET reports the tracked VMSA GPA and the registered GHCB GPA. A VMSA
-+ * GPA retained for a deferred reload is still reported as valid.
-+ * SET clears an association when its validity bit is clear.
-+ */
-+struct kvm_sev_snp_vcpu_state {
-+	__u64 valid_fields;
-+	__u64 vmsa_gpa;
-+	__u64 ghcb_gpa;
-+	__u64 pad[5];
-+};
-+
- #define KVM_SEV_SNP_ID_BLOCK_SIZE	96
- #define KVM_SEV_SNP_ID_AUTH_SIZE	4096
- #define KVM_SEV_SNP_FINISH_DATA_SIZE	32
+@@ -885,6 +885,7 @@ struct kvm_sev_snp_launch_start {
+ /* Kept in sync with firmware values for simplicity. */
+ #define KVM_SEV_PAGE_TYPE_INVALID		0x0
+ #define KVM_SEV_SNP_PAGE_TYPE_NORMAL		0x1
++#define KVM_SEV_SNP_PAGE_TYPE_VMSA		0x2
+ #define KVM_SEV_SNP_PAGE_TYPE_ZERO		0x3
+ #define KVM_SEV_SNP_PAGE_TYPE_UNMEASURED	0x4
+ #define KVM_SEV_SNP_PAGE_TYPE_SECRETS		0x5
 diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-index 4d492abb233b..fae6a596c7ab 100644
+index f22490f86a4a..4d492abb233b 100644
 --- a/arch/x86/kvm/svm/sev.c
 +++ b/arch/x86/kvm/svm/sev.c
-@@ -2553,6 +2553,8 @@ static int snp_launch_update(struct kvm *kvm, struct kvm_sev_cmd *argp)
- 	return 0;
- }
+@@ -2374,6 +2374,7 @@ struct sev_gmem_populate_args {
+ 	__u8 type;
+ 	int sev_fd;
+ 	int fw_error;
++	bool vmsa_invalid;
+ };
  
-+static int sev_snp_install_guest_vmsa(struct vcpu_svm *svm, gpa_t gpa);
-+
- static int snp_launch_update_vmsa(struct kvm *kvm, struct kvm_sev_cmd *argp)
- {
- 	struct kvm_sev_info *sev = to_kvm_sev_info(kvm);
-@@ -2623,6 +2625,102 @@ static int snp_launch_update_vmsa(struct kvm *kvm, struct kvm_sev_cmd *argp)
- 	return ret;
- }
+ static int sev_gmem_post_populate(struct kvm *kvm, gfn_t gfn, kvm_pfn_t pfn,
+@@ -2404,6 +2405,19 @@ static int sev_gmem_post_populate(struct kvm *kvm, gfn_t gfn, kvm_pfn_t pfn,
+ 		kunmap_local(src_vaddr);
+ 	}
  
-+static bool snp_launch_finished(struct kvm *kvm)
-+{
-+	/* Pairs with the release in snp_launch_finish(). */
-+	return smp_load_acquire(&kvm->arch.pre_fault_allowed);
-+}
++	if (sev_populate_args->type == KVM_SEV_SNP_PAGE_TYPE_VMSA) {
++		struct sev_es_save_area *vmsa = kmap_local_pfn(pfn);
 +
-+static int snp_get_vcpu_state(struct kvm_vcpu *vcpu,
-+			      struct kvm_sev_cmd *argp)
-+{
-+	struct vcpu_svm *svm = to_svm(vcpu);
-+	struct kvm *kvm = vcpu->kvm;
-+	struct kvm_sev_snp_vcpu_state state = {};
++		if (vmsa->vmpl || vmsa->sev_features != sev->vmsa_features) {
++			sev_populate_args->vmsa_invalid = true;
++			ret = -EINVAL;
++		}
 +
-+	if (!is_sev_snp_guest(vcpu))
-+		return -ENOTTY;
-+	if (!snp_launch_finished(kvm))
-+		return -EINVAL;
-+
-+	guard(mutex)(&svm->sev_es.snp_vmsa_mutex);
-+
-+	/* A deferred reload can retain the GPA with vmsa_pa invalid. */
-+	if (VALID_PAGE(svm->sev_es.snp_guest_vmsa_gpa)) {
-+		state.vmsa_gpa = svm->sev_es.snp_guest_vmsa_gpa;
-+		state.valid_fields |= KVM_SEV_SNP_VCPU_STATE_VMSA_VALID;
-+	}
-+
-+	if (svm->sev_es.ghcb_registered_gpa) {
-+		state.ghcb_gpa = svm->sev_es.ghcb_registered_gpa;
-+		state.valid_fields |= KVM_SEV_SNP_VCPU_STATE_GHCB_VALID;
-+	}
-+
-+	if (copy_to_user(u64_to_user_ptr(argp->data), &state, sizeof(state)))
-+		return -EFAULT;
-+
-+	return 0;
-+}
-+
-+static int snp_set_vcpu_state(struct kvm_vcpu *vcpu,
-+			      struct kvm_sev_cmd *argp)
-+{
-+	struct vcpu_svm *svm = to_svm(vcpu);
-+	struct kvm *kvm = vcpu->kvm;
-+	struct kvm_sev_info *sev = to_kvm_sev_info(kvm);
-+	struct kvm_sev_snp_vcpu_state state;
-+	int ret;
-+
-+	if (!is_sev_snp_guest(vcpu))
-+		return -ENOTTY;
-+	if (!sev->snp_direct_vmsa)
-+		return -EINVAL;
-+	/* vCPUs created after launch finish did not get protected. */
-+	if (!snp_launch_finished(kvm) || !vcpu->arch.guest_state_protected)
-+		return -EINVAL;
-+
-+	if (copy_from_user(&state, u64_to_user_ptr(argp->data), sizeof(state)))
-+		return -EFAULT;
-+
-+	if (memchr_inv(state.pad, 0, sizeof(state.pad)) ||
-+	    state.valid_fields & ~(KVM_SEV_SNP_VCPU_STATE_VMSA_VALID |
-+				   KVM_SEV_SNP_VCPU_STATE_GHCB_VALID))
-+		return -EINVAL;
-+
-+	if ((state.valid_fields & KVM_SEV_SNP_VCPU_STATE_GHCB_VALID) &&
-+	    (!state.ghcb_gpa || !page_address_valid(vcpu, state.ghcb_gpa)))
-+		return -EINVAL;
-+
-+	if (state.valid_fields & KVM_SEV_SNP_VCPU_STATE_VMSA_VALID) {
-+		if (!PAGE_ALIGNED(state.vmsa_gpa) ||
-+		    !page_address_valid(vcpu, state.vmsa_gpa) ||
-+		    IS_ALIGNED(state.vmsa_gpa, PMD_SIZE))
-+			return -EINVAL;
-+	}
-+
-+	guard(mutex)(&svm->sev_es.snp_vmsa_mutex);
-+
-+	if (state.valid_fields & KVM_SEV_SNP_VCPU_STATE_VMSA_VALID) {
-+		ret = sev_snp_install_guest_vmsa(svm, state.vmsa_gpa);
++		kunmap_local(vmsa);
 +		if (ret)
-+			return ret;
-+	} else {
-+		svm->sev_es.snp_has_guest_vmsa = true;
-+		/* Pairs with READ_ONCE() in sev_gmem_invalidate_range(). */
-+		WRITE_ONCE(svm->sev_es.snp_guest_vmsa_gpa, INVALID_PAGE);
-+		svm->vmcb->control.vmsa_pa = INVALID_PAGE;
++			goto out;
 +	}
 +
-+	/* Preserve the GHCB MSR, which also carries protocol messages. */
-+	if (state.valid_fields & KVM_SEV_SNP_VCPU_STATE_GHCB_VALID)
-+		svm->sev_es.ghcb_registered_gpa = state.ghcb_gpa;
-+	else
-+		svm->sev_es.ghcb_registered_gpa = 0;
-+
-+	vmcb_mark_all_dirty(svm->vmcb);
-+	return 0;
-+}
-+
- static int snp_launch_finish(struct kvm *kvm, struct kvm_sev_cmd *argp)
- {
- 	struct kvm_sev_info *sev = to_kvm_sev_info(kvm);
-@@ -2643,7 +2741,7 @@ static int snp_launch_finish(struct kvm *kvm, struct kvm_sev_cmd *argp)
- 	if (params.flags)
- 		return -EINVAL;
- 
--	/* Measure all vCPUs using LAUNCH_UPDATE before finalizing the launch flow. */
-+	/* Protect all existing vCPUs, measuring KVM-owned VMSAs. */
- 	ret = snp_launch_update_vmsa(kvm, argp);
+ 	ret = rmp_make_private(pfn, gfn << PAGE_SHIFT, PG_LEVEL_4K,
+ 			       sev_get_asid(kvm), true);
  	if (ret)
- 		return ret;
-@@ -2686,7 +2784,8 @@ static int snp_launch_finish(struct kvm *kvm, struct kvm_sev_cmd *argp)
- 	 * This can happen on first access and also with KVM_PRE_FAULT_MEMORY.
- 	 */
- 	if (!ret)
--		kvm->arch.pre_fault_allowed = true;
-+		/* Publish launch completion to snp_launch_finished(). */
-+		smp_store_release(&kvm->arch.pre_fault_allowed, true);
+@@ -2467,7 +2481,10 @@ static int snp_launch_update(struct kvm *kvm, struct kvm_sev_cmd *argp)
+ 		 params.gfn_start, params.len, params.type, params.flags, params.uaddr);
  
- 	kfree(id_auth);
- 
-@@ -2819,6 +2918,35 @@ int sev_mem_enc_ioctl(struct kvm *kvm, void __user *argp)
- 	return r;
- }
- 
-+int sev_vcpu_mem_enc_ioctl(struct kvm_vcpu *vcpu, void __user *argp)
-+{
-+	struct kvm_sev_cmd sev_cmd;
-+	int ret;
+ 	if (!params.len || !PAGE_ALIGNED(params.len) || params.flags ||
++	    (params.type == KVM_SEV_SNP_PAGE_TYPE_VMSA &&
++	     (!sev->snp_direct_vmsa || params.len != PAGE_SIZE)) ||
+ 	    (params.type != KVM_SEV_SNP_PAGE_TYPE_NORMAL &&
++	     params.type != KVM_SEV_SNP_PAGE_TYPE_VMSA &&
+ 	     params.type != KVM_SEV_SNP_PAGE_TYPE_ZERO &&
+ 	     params.type != KVM_SEV_SNP_PAGE_TYPE_UNMEASURED &&
+ 	     params.type != KVM_SEV_SNP_PAGE_TYPE_SECRETS &&
+@@ -2516,6 +2533,9 @@ static int snp_launch_update(struct kvm *kvm, struct kvm_sev_cmd *argp)
+ 				  params.type == KVM_SEV_SNP_PAGE_TYPE_CPUID,
+ 				  sev_gmem_post_populate, &sev_populate_args);
+ 	if (count < 0) {
++		if (sev_populate_args.vmsa_invalid)
++			return -EINVAL;
 +
-+	if (!sev_enabled)
-+		return -ENOTTY;
-+	if (!argp)
-+		return -EINVAL;
-+	if (copy_from_user(&sev_cmd, argp, sizeof(sev_cmd)))
-+		return -EFAULT;
-+
-+	switch (sev_cmd.id) {
-+	case KVM_SEV_SNP_GET_VCPU_STATE:
-+		ret = snp_get_vcpu_state(vcpu, &sev_cmd);
-+		break;
-+	case KVM_SEV_SNP_SET_VCPU_STATE:
-+		ret = snp_set_vcpu_state(vcpu, &sev_cmd);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	if (copy_to_user(argp, &sev_cmd, sizeof(sev_cmd)))
-+		return -EFAULT;
-+
-+	return ret;
-+}
-+
- int sev_mem_enc_register_region(struct kvm *kvm,
- 				struct kvm_enc_region *range)
- {
-@@ -4099,6 +4227,62 @@ static int snp_begin_psc(struct vcpu_svm *svm)
- 	return snp_do_psc(svm);
- }
- 
-+/*
-+ * Install a guest-owned VMSA.  The caller must serialize against AP creation
-+ * and destruction with snp_vmsa_mutex.
-+ */
-+static int sev_snp_install_guest_vmsa(struct vcpu_svm *svm, gpa_t gpa)
-+{
-+	struct kvm *kvm = svm->vcpu.kvm;
-+	struct kvm_memory_slot *slot;
-+	unsigned long mmu_seq;
-+	kvm_pfn_t pfn;
-+	gfn_t gfn;
-+	int idx;
-+	int ret;
-+
-+	lockdep_assert_held(&svm->sev_es.snp_vmsa_mutex);
-+
-+	gfn = gpa_to_gfn(gpa);
-+	idx = srcu_read_lock(&kvm->srcu);
-+	slot = gfn_to_memslot(kvm, gfn);
-+	if (!slot) {
-+		ret = -EINVAL;
-+		goto out_unlock;
-+	}
-+
-+	mmu_seq = kvm->mmu_invalidate_seq;
-+	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
-+	smp_rmb();
-+
-+	/*
-+	 * As with AP_CREATE, this lookup can fault in a page and assign it
-+	 * in the RMP as ordinary private memory. SET runs after launch
-+	 * finish, when launch measurement is complete.
-+	 *
-+	 * Firmware (SNP_LAUNCH_UPDATE) or the guest (RMPADJUST) must mark
-+	 * the page as a VMSA. snp_lookup_rmpentry() exposes only assignment
-+	 * and page size, so rely on VMRUN to check the VMSA bit at entry.
-+	 */
-+	ret = kvm_gmem_get_pfn(kvm, slot, gfn, &pfn, NULL);
-+	if (ret)
-+		goto out_unlock;
-+
-+	read_lock(&kvm->mmu_lock);
-+	if (mmu_invalidate_retry_gfn(kvm, mmu_seq, gfn)) {
-+		ret = -EAGAIN;
-+	} else {
-+		svm->sev_es.snp_has_guest_vmsa = true;
-+		WRITE_ONCE(svm->sev_es.snp_guest_vmsa_gpa, gpa);
-+		svm->vmcb->control.vmsa_pa = pfn_to_hpa(pfn);
-+	}
-+	read_unlock(&kvm->mmu_lock);
-+
-+out_unlock:
-+	srcu_read_unlock(&kvm->srcu, idx);
-+	return ret;
-+}
-+
- static void __sev_snp_reload_vmsa(struct kvm_vcpu *vcpu, gpa_t gpa)
- {
- 	struct vcpu_svm *svm = to_svm(vcpu);
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 4682484a7d31..6ccfca6c44ec 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -5629,6 +5629,7 @@ struct kvm_x86_ops svm_x86_ops __initdata = {
- 	.vcpu_needs_initialization = sev_vcpu_needs_initialization,
- 	.dev_get_attr = sev_dev_get_attr,
- 	.mem_enc_ioctl = sev_mem_enc_ioctl,
-+	.vcpu_mem_enc_ioctl = sev_vcpu_mem_enc_ioctl,
- 	.mem_enc_register_region = sev_mem_enc_register_region,
- 	.mem_enc_unregister_region = sev_mem_enc_unregister_region,
- 	.guest_memory_reclaimed = sev_guest_memory_reclaimed,
-diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
-index 90090c3021f6..ba03eb34b868 100644
---- a/arch/x86/kvm/svm/svm.h
-+++ b/arch/x86/kvm/svm/svm.h
-@@ -996,6 +996,7 @@ void sev_es_unmap_ghcb(struct vcpu_svm *svm);
- #ifdef CONFIG_KVM_AMD_SEV
- bool sev_vcpu_needs_initialization(struct kvm_vcpu *vcpu);
- int sev_mem_enc_ioctl(struct kvm *kvm, void __user *argp);
-+int sev_vcpu_mem_enc_ioctl(struct kvm_vcpu *vcpu, void __user *argp);
- int sev_mem_enc_register_region(struct kvm *kvm,
- 				struct kvm_enc_region *range);
- int sev_mem_enc_unregister_region(struct kvm *kvm,
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 017612ff959f..57a1f3b74267 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -2415,6 +2415,7 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
- 	case KVM_CAP_VM_TYPES:
- 		r = kvm_caps.supported_vm_types;
- 		break;
-+	case KVM_CAP_SNP_VCPU_STATE:
- 	case KVM_CAP_SNP_DIRECT_VMSA:
- 		r = !!(kvm_caps.supported_vm_types & BIT(KVM_X86_SNP_VM));
- 		break;
-diff --git a/include/uapi/linux/kvm.h b/include/uapi/linux/kvm.h
-index 005c25263030..00259ec260ce 100644
---- a/include/uapi/linux/kvm.h
-+++ b/include/uapi/linux/kvm.h
-@@ -1001,6 +1001,7 @@ struct kvm_enable_cap {
- #define KVM_CAP_ARM_PMU_V3_STRICT 251
- #define KVM_CAP_GUEST_MEMFD_MEMORY_ATTRIBUTES 252
- #define KVM_CAP_SNP_DIRECT_VMSA 253
-+#define KVM_CAP_SNP_VCPU_STATE 254
- 
- struct kvm_irq_routing_irqchip {
- 	__u32 irqchip;
+ 		argp->error = sev_populate_args.fw_error;
+ 		pr_debug("%s: kvm_gmem_populate failed, ret %ld (fw_error %d)\n",
+ 			 __func__, count, argp->error);
 -- 
 2.53.0
 
